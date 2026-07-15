@@ -43,6 +43,7 @@ The remote API must return accurate, real-time game state without crashing or co
 - Player rotation is currently exposed only as a normalized Yaw-derived `rotation` value inside a shared `location` object (`URemoteMonitoringLibrary::getActorJSON`, reused by ~10 endpoint types). Pitch and Roll are never read from `FRotator` anywhere in the codebase.
 - `getPlayer` is implemented in `Source/FicsitRemoteMonitoring/Private/Endpoints/World/PlayerLibrary.cpp`
 - Threading issues (race conditions in `FicsitRemoteMonitoring.cpp`) are pre-existing and documented in `.planning/codebase/CONCERNS.md`
+- Linux dev environment setup for SML: https://docs.ficsit.app/satisfactory-modding/latest/Development/Linux/LinuxSetup.html
 - No test framework detected in the codebase — verification for this milestone will be manual/compile-time, consistent with existing project practice
 
 ## Constraints
