@@ -22,6 +22,7 @@ The remote API must return accurate, real-time game state without crashing or co
 
 - [ ] `getPlayer` endpoint returns camera/look pitch (player controller's control rotation, not actor body rotation)
 - [ ] WebSocket callbacks (onData/onOpen/onClose) marshaled to the game thread via AsyncTask, eliminating the unsynchronized-access races on `EndpointSubscribers`, `ConnectedClients`, and `bHasRunningPushDataLoop`
+- [ ] Outbound WebSocket sends in `PushUpdatedData` (currently called directly from the push-pacing thread) wrapped in `Loop::defer()` so the fix covers both the inbound and outbound halves of the uWebSockets thread-ownership violation
 - [ ] Player Library null-safety hardening: null checks after casts to `AFGCharacterPlayer`, `fgcheck` crash risks replaced with conditional returns
 - [ ] Input validation on JSON payloads in `ProcessClientRequest` (endpoint name and request structure validated before dispatch)
 - [ ] Fallback error page when web UI files are missing or unreadable
@@ -59,6 +60,7 @@ The remote API must return accurate, real-time game state without crashing or co
 | Use camera/look pitch (player controller's control rotation) rather than actor body pitch | Bipedal player actors don't tilt their body; look direction is the meaningful "pitch" for external tools | — Pending |
 | Add pitch to `getPlayer` only, not the shared `getActorJSON` helper | Limits blast radius; other actor types (vehicles, drones) may need different pitch semantics later | — Pending |
 | Fix WebSocket threading via AsyncTask marshaling to the game thread (root cause), not per-variable locks | One architectural fix supersedes three separate lock-based patches on `EndpointSubscribers`, `ConnectedClients`, and `bHasRunningPushDataLoop` | — Pending |
+| Include outbound `PushUpdatedData` sends (via `Loop::defer()`) in the threading fix, not just inbound callbacks | Research found the push-pacing thread calls `Client->send()` directly, violating the same uWebSockets thread-ownership contract as the inbound races — fixing only inbound would leave the bug half-fixed | — Pending |
 
 ## Evolution
 
