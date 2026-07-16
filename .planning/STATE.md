@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 1
-current_phase_name: Build Environment Configuration
+current_phase: 01
+current_phase_name: build-environment-configuration
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-07-16T16:07:44.413Z"
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-07-16T16:50:51.673Z"
 last_activity: 2026-07-16
-last_activity_desc: Inserted Build Environment Configuration as new Phase 1; renumbered prior phases 1→2, 2→3, 3→4, 4→5
+last_activity_desc: Phase 01 execution started
 progress:
   total_phases: 1
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 3
+  completed_plans: 1
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-15)
 
 **Core value:** The remote API must return accurate, real-time game state without crashing or corrupting the server — reliability of the monitoring channel matters more than feature breadth.
-**Current focus:** Phase 1 — Build Environment Configuration
+**Current focus:** Phase 01 — build-environment-configuration
 
 ## Current Position
 
-Phase: 1 of 5 (Build Environment Configuration)
-Plan: 0 of TBD in current phase
+Phase: 01 (build-environment-configuration) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-07-16 — Inserted Build Environment Configuration as new Phase 1; renumbered prior phases 1→2, 2→3, 3→4, 4→5
+Last activity: 2026-07-16 — Phase 01 execution started
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 
@@ -54,6 +54,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: N/A
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01-01 | 25min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -68,6 +73,8 @@ Recent decisions affecting current work:
 - Roadmap: Bundle all three `getPlayer` fixes (pitch, null-safety, name-cache) into one phase — same file, same endpoint, one shippable capability, rather than splitting by defect severity.
 - Roadmap: Sequence Request Validation (now Phase 4) after Thread-Safe WebSocket Request Handling (now Phase 2) — validation logic should run under the game-thread invariant the threading phase establishes.
 - Roadmap: Added a foundational Build Environment Configuration phase as the new Phase 1 (renumbering the four reliability phases to 2–5) — nothing can be compiled or verified until the SML/UE5 toolchain builds the plugin on this Linux dev machine (UE at /mnt/data/UE, wwise-cli, wine).
+- [Phase ?]: Manually applied SML header patch after build.cs auto-apply silently skipped it (line-index check bug); left build.cs unmodified per threat model accept disposition
+- [Phase ?]: build/package.sh has no shebang (literal set -euo pipefail as line 1 to match plan's exact acceptance criteria); must be invoked via 'bash build/package.sh <stage>', not executed directly
 
 ### Pending Todos
 
@@ -95,6 +102,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-16T15:16:42.457Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-build-environment-configuration/01-CONTEXT.md
+Last session: 2026-07-16T16:50:51.667Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None

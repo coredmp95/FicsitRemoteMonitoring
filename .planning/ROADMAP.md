@@ -33,10 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The plugin's C++ modules (`FicsitRemoteMonitoring`, `FicsitRemoteMonitoringServer`) compile without errors via Unreal Build Tool / RunUAT against the SML `^3.12.0` dependency.
   3. A full build (packaged plugin and/or editor build) completes end-to-end, confirming that the code changes in later phases can be compiled and their success criteria verified against a real build.
 
-**Plans**: 3 plans
+**Plans**: 1/3 plans executed
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Symlink plugin into host project, verify SML patch, compile both modules (SC #2)
+- [x] 01-01-PLAN.md — Symlink plugin into host project, verify SML patch, compile both modules (SC #2)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -109,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Build Environment Configuration | 0/3 | Not started | - |
+| 1. Build Environment Configuration | 1/3 | In Progress|  |
 | 2. Thread-Safe WebSocket Request Handling | 0/TBD | Not started | - |
 | 3. Player Endpoint Reliability | 0/TBD | Not started | - |
 | 4. Request Validation Hardening | 0/TBD | Not started | - |
