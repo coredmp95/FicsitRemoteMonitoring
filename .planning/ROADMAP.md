@@ -106,7 +106,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A request with missing required fields, or fields of the wrong type, is rejected before endpoint handler logic executes.
   3. Existing well-formed requests continue to succeed exactly as before — no regression for valid clients.
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans executed
 
 **Wave 1**
 
@@ -118,7 +118,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 04-03-PLAN.md — Live-verify checkpoint: deploy + probe battery + SC#3 stress-harness regression on the dedicated server
+- [x] 04-03-PLAN.md — Live-verify checkpoint: deploy + probe battery + SC#3 stress-harness regression on the dedicated server
 
 ### Phase 5: Dedicated-Server Asset Packaging
 
@@ -144,5 +144,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Build Environment Configuration | 3/3 | Complete    | 2026-07-17 |
 | 2. Thread-Safe WebSocket Request Handling | 3/3 | Complete    | 2026-07-17 |
 | 3. Player Endpoint Reliability | 2/2 | Complete |  |
-| 4. Request Validation Hardening | 2/3 | In Progress|  |
+| 4. Request Validation Hardening | 3/3 | In Progress|  |
 | 5. Dedicated-Server Asset Packaging | 0/TBD | Not started | - |
