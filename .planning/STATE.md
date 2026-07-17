@@ -4,16 +4,16 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 02
 current_phase_name: thread-safe-websocket-request-handling
-status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-07-17T08:11:18.057Z"
+status: verifying
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-07-17T08:23:26.631Z"
 last_activity: 2026-07-17
 last_activity_desc: Phase 02 execution started
 progress:
   total_phases: 2
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -29,10 +29,10 @@ See: .planning/PROJECT.md (updated 2026-07-15)
 
 Phase: 02 (thread-safe-websocket-request-handling) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-07-17 — Phase 02 execution started
 
-Progress: [████████░░] 83%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -63,6 +63,7 @@ Progress: [████████░░] 83%
 | Phase 01 P03 | 25min | 2 tasks | 1 files |
 | Phase 02 P01 | 25min | 2 tasks | 2 files |
 | Phase 02 P02 | 15min | 3 tasks | 2 files |
+| Phase 02 P03 | 6min | 3 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [Phase ?]: Retired OnClientDisconnected; folded its EndpointSubscribers cleanup into wsBehavior.close's marshaled game-thread block (THRD-01)
 - [Phase ?]: Unified endpoints-array/endpoints-string subscribe/unsubscribe forms in ProcessClientRequest behind one marshaled loop body, fixing a TMap::operator[] side effect (Rule 1 auto-fix)
 - [Phase ?]: bHasRunningPushDataLoop writes are now fully game-thread owned: true set synchronously by StartWebSocketPushDataLoop's marshaled caller, false marshaled back via AsyncTask(GameThread)+TWeakObjectPtr
+- [Phase ?]: PushUpdatedData uses a synchronous FThreadSafeBool spin-wait game-thread hop (mirrors CallEndpoint's existing hop) rather than fire-and-forget AsyncTask, since the push-pacing thread's job is this periodic wait and it never blocks the uWS loop thread (D-02 governs only the inbound path).
+- [Phase ?]: Every Loop::defer() callback captures TWeakObjectPtr<AFicsitRemoteMonitoring> instead of raw this, since WebServer.Reset() doesn't join the loop thread and a deferred callback can run after the subsystem is destroyed.
 
 ### Pending Todos
 
@@ -115,6 +118,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T08:11:18.046Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-07-17T08:23:26.622Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None

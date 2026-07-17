@@ -58,7 +58,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Outbound sends in `PushUpdatedData` are wrapped in `Loop::defer()` instead of calling `Client->send()` directly from the push-pacing thread.
   3. The server remains stable — no crash, no corrupted subscriber/client state — under rapid, concurrent client connect/subscribe/disconnect activity.
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans executed
 
 **Wave 1**
 
@@ -70,7 +70,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 02-03-PLAN.md — Wrap outbound PushUpdatedData sends + shutdown close loop in Loop::defer() with game-thread snapshot and liveness re-validation (THRD-02, SC #2)
+- [x] 02-03-PLAN.md — Wrap outbound PushUpdatedData sends + shutdown close loop in Loop::defer() with game-thread snapshot and liveness re-validation (THRD-02, SC #2)
 
 ### Phase 3: Player Endpoint Reliability
 
@@ -122,7 +122,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Build Environment Configuration | 3/3 | Complete    | 2026-07-17 |
-| 2. Thread-Safe WebSocket Request Handling | 2/3 | In Progress|  |
+| 2. Thread-Safe WebSocket Request Handling | 3/3 | In Progress|  |
 | 3. Player Endpoint Reliability | 0/TBD | Not started | - |
 | 4. Request Validation Hardening | 0/TBD | Not started | - |
 | 5. Dedicated-Server Asset Packaging | 0/TBD | Not started | - |

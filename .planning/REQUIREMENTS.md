@@ -10,7 +10,7 @@ Requirements for this milestone. Each maps to roadmap phases.
 ### Threading
 
 - [x] **THRD-01**: Inbound WebSocket callbacks (onData/onOpen/onClose) are marshaled to the game thread via AsyncTask, eliminating unsynchronized-access races on `EndpointSubscribers`, `ConnectedClients`, and `bHasRunningPushDataLoop`
-- [ ] **THRD-02**: Outbound WebSocket sends in `PushUpdatedData` (currently called directly from the push-pacing thread) are wrapped in `Loop::defer()`, closing the outbound half of the same thread-ownership violation
+- [x] **THRD-02**: Outbound WebSocket sends in `PushUpdatedData` (currently called directly from the push-pacing thread) are wrapped in `Loop::defer()`, closing the outbound half of the same thread-ownership violation
 
 ### Player Endpoint
 
@@ -52,7 +52,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | THRD-01 | Phase 1 | Complete |
-| THRD-02 | Phase 1 | Pending |
+| THRD-02 | Phase 1 | Complete |
 | PLYR-01 | Phase 2 | Pending |
 | PLYR-02 | Phase 2 | Pending |
 | PLYR-03 | Phase 2 | Pending |
