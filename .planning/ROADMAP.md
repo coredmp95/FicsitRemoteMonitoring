@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Build Environment Configuration** - The plugin compiles end-to-end against the SML/UE5 toolchain on this Linux dev machine, so every subsequent phase can be built and verified (completed 2026-07-17)
 - [x] **Phase 2: Thread-Safe WebSocket Request Handling** - All inbound and outbound WebSocket traffic is marshaled through the game thread, eliminating race-condition crashes and state corruption (completed 2026-07-17)
-- [ ] **Phase 3: Player Endpoint Reliability** - `getPlayer` returns accurate, crash-safe data — including camera pitch and a persistent player name — regardless of connection state
+- [x] **Phase 3: Player Endpoint Reliability** - `getPlayer` returns accurate, crash-safe data — including camera pitch and a persistent player name — regardless of connection state
 - [ ] **Phase 4: Request Validation Hardening** - Malformed or malicious API requests are rejected with a clear error before reaching endpoint logic
 - [ ] **Phase 5: Dedicated-Server Asset Packaging** - Packaged dedicated-server builds ship working web UI icons and a safe fallback when web UI files are missing
 
@@ -84,7 +84,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Calling `getPlayer` for a player mid-disconnect, or in any state where a cast to `AFGCharacterPlayer` or a dependent component getter would otherwise be null, returns a safe response instead of crashing the server.
   3. `getPlayer` continues to return the correct player name after that player has disconnected, sourced from a name cache populated on connect.
 
-**Plans**: 1/2 plans executed
+**Plans**: 2/2 plans executed
 
 **Wave 1**
 
@@ -92,7 +92,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-02-PLAN.md — Name cache + PostLogin connect hook + offline-player entries + dedupe, with live hook verification (PLYR-03, PLYR-02 offline path)
+- [x] 03-02-PLAN.md — Name cache + offline-player entries + dedupe (PLYR-03, PLYR-02 offline path). Live checkpoint replaced the planned PostLogin/GetUserID mechanism with a crash-safe GetUniqueId() net-id keyed cache populated from the live loop; verified live on the dedicated server.
 
 ### Phase 4: Request Validation Hardening
 
@@ -131,6 +131,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Build Environment Configuration | 3/3 | Complete    | 2026-07-17 |
 | 2. Thread-Safe WebSocket Request Handling | 3/3 | Complete    | 2026-07-17 |
-| 3. Player Endpoint Reliability | 1/2 | In Progress|  |
+| 3. Player Endpoint Reliability | 2/2 | Complete |  |
 | 4. Request Validation Hardening | 0/TBD | Not started | - |
 | 5. Dedicated-Server Asset Packaging | 0/TBD | Not started | - |

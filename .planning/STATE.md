@@ -4,11 +4,11 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 03
 current_phase_name: player-endpoint-reliability
-status: executing
-stopped_at: "Paused at 03-02 Task 3 (blocking checkpoint:human-verify) — Tasks 1-2 committed, awaiting live PostLogin hook verification"
-last_updated: "2026-07-17T12:37:49.063Z"
+status: ready
+stopped_at: "Phase 03 COMPLETE — PLYR-01/02/03 live-verified on the dedicated server (pitch tracking, crash-safety, name-survives-disconnect). Next: Phase 04 (Request Validation Hardening, VALD-01)."
+last_updated: "2026-07-17T14:00:00.000Z"
 last_activity: 2026-07-17
-last_activity_desc: Phase 03 execution started
+last_activity_desc: Phase 03 complete — live-verified after resolving GetUserID crash + duplicate
 progress:
   total_phases: 3
   completed_phases: 3
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-15)
 
 **Core value:** The remote API must return accurate, real-time game state without crashing or corrupting the server — reliability of the monitoring channel matters more than feature breadth.
-**Current focus:** Phase 03 — player-endpoint-reliability
+**Current focus:** Phase 03 complete — Phase 04 (Request Validation Hardening, VALD-01) is next.
 
 ## Current Position
 
-Phase: 03 (player-endpoint-reliability) — EXECUTING
-Plan: 2 of 2
-Status: Ready to execute
-Last activity: 2026-07-17 — Phase 03 execution started
+Phase: 03 (player-endpoint-reliability) — COMPLETE (live-verified)
+Plan: 2 of 2 complete
+Status: Phase 3 done — awaiting go-ahead for Phase 04
+Last activity: 2026-07-17 — Phase 03 complete after resolving the GetUserID crash + offline duplicate
 
 Progress: [█████████░] 88%
 
@@ -104,10 +104,9 @@ None yet.
 
 - Phase 1: Toolchain assembly (UE at `/mnt/data/UE`, `wwise-cli`, `wine`) must be validated by an actual successful compile — treat build success, not just configuration steps, as the phase's proof; capture the exact build/package commands so later phases can re-run them.
 - Phase 2: uWS per-connection callback ordering guarantee under `AsyncTask` is empirically reliable but not formally documented — verify during Phase 2 planning, or add a defensive `ConnectedClients.Contains(ws)` re-check rather than assuming FIFO ordering holds under load.
-- Phase 3: `AFGCharacterPlayer`'s actual camera pitch clamp range needs empirical in-editor verification (SML/Coffee Stain may customize `ViewPitchMin`/`ViewPitchMax` beyond UE defaults) before locking the documented `pitch` field range.
-- Phase 3: `fgcheck()` semantics should be confirmed directly from SML source (docs.ficsit.app was unreachable during research) before deciding which call sites are safe to convert to conditional returns.
+- Phase 3 (RESOLVED): camera pitch clamp range verified live — control-rotation pitch tracked to +59.4 (up) / -88.4 (down), within the documented signed [-90,90] range.
 - Phase 5: `Config/FilterPlugin.ini` currently has no active entries — verify the fix against an actual packaged CI artifact, not just editor/run-from-source testing, since the packaging gap is invisible in-editor.
-- Phase 3 Plan 2 (03-02): Tasks 1-2 code-complete and compile clean (commits 8c47df3, fe97ac1). Task 3 is a BLOCKING checkpoint:human-verify — the PostLogin connect hook (first native hook ever exercised in this codebase) requires live verification on a real dedicated server + game client connect/disconnect cycle before the phase can be marked done. See 03-02-SUMMARY.md Manual Follow-Up section for exact curl/jq steps.
+- Phase 3 (RESOLVED, key learning): `AFGPlayerState::GetUserID()` SIGSEGVs on a dedicated server (asserts on an unset unique-net-id TSharedPtr) — both from a PostLogin hook AND from a normal getPlayer poll on an online player. Never call it. The crash-safe stable-id path is `APlayerState::GetUniqueId().IsValid()` + `.ToString()` (engine accessor, null-checks internally), which requires linking the first-party `CoreOnline` module in build.cs. Also: on this dedicated server disconnected players PERSIST as world actors retaining their name/HP/position with Online:false (research had assumed they vanish), so the offline-cache branch is a rarely-hit safety net and must be deduped by display name, not just net-id.
 
 ### Roadmap Evolution
 
@@ -123,6 +122,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T12:37:49.056Z
-Stopped at: Paused at 03-02 Task 3 (blocking checkpoint:human-verify) — Tasks 1-2 committed, awaiting live PostLogin hook verification
-Resume file: 03-02-PLAN.md
+Last session: 2026-07-17T14:00:00.000Z
+Stopped at: Phase 03 COMPLETE — verifier GOAL ACHIEVED (6/6), PLYR-01/02/03 live-verified on the dedicated server. Next: Phase 04 (Request Validation Hardening, VALD-01).
+Resume file: .planning/ROADMAP.md
