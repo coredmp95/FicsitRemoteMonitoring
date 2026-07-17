@@ -5,15 +5,15 @@ milestone_name: milestone
 current_phase: 02
 current_phase_name: thread-safe-websocket-request-handling
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-07-17T07:55:23.593Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-07-17T08:11:18.057Z"
 last_activity: 2026-07-17
 last_activity_desc: Phase 02 execution started
 progress:
   total_phases: 2
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-07-15)
 ## Current Position
 
 Phase: 02 (thread-safe-websocket-request-handling) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-07-17 — Phase 02 execution started
 
-Progress: [███████░░░] 67%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
@@ -62,6 +62,7 @@ Progress: [███████░░░] 67%
 | Phase 01 P01-02 | ~30min | 2 tasks | 2 files |
 | Phase 01 P03 | 25min | 2 tasks | 1 files |
 | Phase 02 P01 | 25min | 2 tasks | 2 files |
+| Phase 02 P02 | 15min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,9 @@ Recent decisions affecting current work:
 - [Phase ?]: Added GameFeatures-vs-Mods deploy path as explicit Known pitfalls entry (root cause of a prior live-verification debug session)
 - [Phase ?]: Used Node built-in WebSocket/fetch (v24.15.0) instead of npm ws package for the D-01 stress harness — zero new dependency, ws was audited and rejected in RESEARCH.md
 - [Phase ?]: Harness pass criterion reads ConnectedClients/EndpointSubscribers baseline from existing LogHttpServer connection-count log lines (no new debug endpoint added)
+- [Phase ?]: Retired OnClientDisconnected; folded its EndpointSubscribers cleanup into wsBehavior.close's marshaled game-thread block (THRD-01)
+- [Phase ?]: Unified endpoints-array/endpoints-string subscribe/unsubscribe forms in ProcessClientRequest behind one marshaled loop body, fixing a TMap::operator[] side effect (Rule 1 auto-fix)
+- [Phase ?]: bHasRunningPushDataLoop writes are now fully game-thread owned: true set synchronously by StartWebSocketPushDataLoop's marshaled caller, false marshaled back via AsyncTask(GameThread)+TWeakObjectPtr
 
 ### Pending Todos
 
@@ -111,6 +115,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T07:55:23.583Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-07-17T08:11:18.046Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
