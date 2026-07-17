@@ -84,7 +84,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Calling `getPlayer` for a player mid-disconnect, or in any state where a cast to `AFGCharacterPlayer` or a dependent component getter would otherwise be null, returns a safe response instead of crashing the server.
   3. `getPlayer` continues to return the correct player name after that player has disconnected, sourced from a name cache populated on connect.
 
-**Plans**: TBD
+**Plans**: 2 plans
+
+**Wave 1**
+
+- [ ] 03-01-PLAN.md — Null-safety-harden the getPlayer live loop + inject location.pitch (PLYR-01, PLYR-02 online path)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 03-02-PLAN.md — Name cache + PostLogin connect hook + offline-player entries + dedupe, with live hook verification (PLYR-03, PLYR-02 offline path)
 
 ### Phase 4: Request Validation Hardening
 
