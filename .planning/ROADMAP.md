@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The plugin's C++ modules (`FicsitRemoteMonitoring`, `FicsitRemoteMonitoringServer`) compile without errors via Unreal Build Tool / RunUAT against the SML `^3.12.0` dependency.
   3. A full build (packaged plugin and/or editor build) completes end-to-end, confirming that the code changes in later phases can be compiled and their success criteria verified against a real build.
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans executed
 **Wave 1**
 
 - [x] 01-01-PLAN.md — Symlink plugin into host project, verify SML patch, compile both modules (SC #2)
@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-03-PLAN.md — Deploy packaged mod, prove endpoint answers live, finalize runbook (D-03/D-05)
+- [x] 01-03-PLAN.md — Deploy packaged mod, prove endpoint answers live, finalize runbook (D-03/D-05)
 
 ### Phase 2: Thread-Safe WebSocket Request Handling
 
@@ -109,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Build Environment Configuration | 2/3 | In Progress|  |
+| 1. Build Environment Configuration | 3/3 | In Progress|  |
 | 2. Thread-Safe WebSocket Request Handling | 0/TBD | Not started | - |
 | 3. Player Endpoint Reliability | 0/TBD | Not started | - |
 | 4. Request Validation Hardening | 0/TBD | Not started | - |
