@@ -5,15 +5,15 @@ milestone_name: milestone
 current_phase: 04
 current_phase_name: request-validation-hardening
 status: executing
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-07-17T19:08:40.244Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-07-17T19:19:59.008Z"
 last_activity: 2026-07-17
 last_activity_desc: Phase 04 execution started
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-07-15)
 ## Current Position
 
 Phase: 04 (request-validation-hardening) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-07-17 — Phase 04 execution started
 
-Progress: [████████░░] 82%
+Progress: [█████████░] 91%
 
 ## Performance Metrics
 
@@ -67,6 +67,7 @@ Progress: [████████░░] 82%
 | Phase 02 P03 | 6min | 3 tasks | 1 files |
 | Phase 03 P01 | 7min | 2 tasks | 1 files |
 | Phase 04 P01 | 5min | 1 tasks | 1 files |
+| Phase 04 P02 | 12min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,7 @@ Recent decisions affecting current work:
 - [Phase ?]: getPlayer null-safety uses IsValid()+safe-default idiom (not fgcheck) on Cast/GetInventory/GetHealthComponent/GetFGPlayerController per D-02
 - [Phase ?]: location.pitch injected getPlayer-locally into getActorJSON's returned object; shared helper untouched per D-03
 - [Phase ?]: Wave-0 WS validation probe (ws-validation-probe.mjs) mirrors ws-stress-harness.mjs conventions exactly (DEFAULTS/printUsage/parseArgs/Node built-in WebSocket) — each of the 8 VALD-01 cases opens a fresh connection to keep frame-collection windows isolated
+- [Phase ?]: VALD-01: WS envelope validation via ValidateWSSubscriptionEnvelope — strict TryGet*+EJson::String, GET-only registry match, D-03 partial-success batching capped at 20 problems
 
 ### Pending Todos
 
@@ -124,6 +126,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T19:08:40.233Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-07-17T19:19:59.001Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
