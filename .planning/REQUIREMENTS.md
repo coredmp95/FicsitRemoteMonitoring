@@ -14,8 +14,8 @@ Requirements for this milestone. Each maps to roadmap phases.
 
 ### Player Endpoint
 
-- [ ] **PLYR-01**: `getPlayer` returns camera/look pitch (signed -90..90 degrees, sourced from the player controller's control rotation, not actor body rotation) as a top-level field, always present with a consistent default
-- [ ] **PLYR-02**: `PlayerLibrary.cpp` null-checks every cast to `AFGCharacterPlayer` and every dependent component getter; `fgcheck()` crash risks are replaced with conditional returns where nullness is a legitimate runtime condition
+- [x] **PLYR-01**: `getPlayer` returns camera/look pitch (signed -90..90 degrees, sourced from the player controller's control rotation, not actor body rotation) as a top-level field, always present with a consistent default
+- [x] **PLYR-02**: `PlayerLibrary.cpp` null-checks every cast to `AFGCharacterPlayer` and every dependent component getter; `fgcheck()` crash risks are replaced with conditional returns where nullness is a legitimate runtime condition
 - [ ] **PLYR-03**: `getPlayer` returns the player's name even after the player has disconnected, via a name cache populated on connect
 
 ### Input Validation
@@ -53,8 +53,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | THRD-01 | Phase 2 | Complete |
 | THRD-02 | Phase 2 | Complete |
-| PLYR-01 | Phase 3 | Pending |
-| PLYR-02 | Phase 3 | Pending |
+| PLYR-01 | Phase 3 | Complete |
+| PLYR-02 | Phase 3 | Complete |
 | PLYR-03 | Phase 3 | Pending |
 | VALD-01 | Phase 4 | Pending |
 | PKG-01 | Phase 4 | Pending |
