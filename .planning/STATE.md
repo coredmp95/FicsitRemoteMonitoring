@@ -5,12 +5,12 @@ milestone_name: milestone
 current_phase: 03
 current_phase_name: player-endpoint-reliability
 status: ready
-stopped_at: "Phase 03 COMPLETE — PLYR-01/02/03 live-verified on the dedicated server (pitch tracking, crash-safety, name-survives-disconnect). Next: Phase 04 (Request Validation Hardening, VALD-01)."
-last_updated: "2026-07-17T14:00:00.000Z"
+stopped_at: Phase 4 context gathered
+last_updated: "2026-07-17T15:27:16.213Z"
 last_activity: 2026-07-17
-last_activity_desc: Phase 03 complete — live-verified after resolving GetUserID crash + duplicate
+last_activity_desc: Phase 03 complete after resolving the GetUserID crash + offline duplicate
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 3
   total_plans: 8
   completed_plans: 8
@@ -122,6 +122,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T14:00:00.000Z
-Stopped at: Phase 03 COMPLETE — verifier GOAL ACHIEVED (6/6), PLYR-01/02/03 live-verified on the dedicated server. Next: Phase 04 (Request Validation Hardening, VALD-01).
-Resume file: .planning/ROADMAP.md
+Last session: 2026-07-17T15:27:16.206Z
+Stopped at: Phase 4 context gathered
+Resume file: .planning/phases/04-request-validation-hardening/04-CONTEXT.md
