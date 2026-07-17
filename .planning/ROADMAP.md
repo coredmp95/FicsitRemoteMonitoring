@@ -14,7 +14,7 @@ This milestone is a targeted reliability retrofit on an established UE5 plugin, 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Build Environment Configuration** - The plugin compiles end-to-end against the SML/UE5 toolchain on this Linux dev machine, so every subsequent phase can be built and verified (completed 2026-07-17)
-- [ ] **Phase 2: Thread-Safe WebSocket Request Handling** - All inbound and outbound WebSocket traffic is marshaled through the game thread, eliminating race-condition crashes and state corruption
+- [x] **Phase 2: Thread-Safe WebSocket Request Handling** - All inbound and outbound WebSocket traffic is marshaled through the game thread, eliminating race-condition crashes and state corruption (completed 2026-07-17)
 - [ ] **Phase 3: Player Endpoint Reliability** - `getPlayer` returns accurate, crash-safe data — including camera pitch and a persistent player name — regardless of connection state
 - [ ] **Phase 4: Request Validation Hardening** - Malformed or malicious API requests are rejected with a clear error before reaching endpoint logic
 - [ ] **Phase 5: Dedicated-Server Asset Packaging** - Packaged dedicated-server builds ship working web UI icons and a safe fallback when web UI files are missing
@@ -122,7 +122,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Build Environment Configuration | 3/3 | Complete    | 2026-07-17 |
-| 2. Thread-Safe WebSocket Request Handling | 3/3 | In Progress|  |
+| 2. Thread-Safe WebSocket Request Handling | 3/3 | Complete    | 2026-07-17 |
 | 3. Player Endpoint Reliability | 0/TBD | Not started | - |
 | 4. Request Validation Hardening | 0/TBD | Not started | - |
 | 5. Dedicated-Server Asset Packaging | 0/TBD | Not started | - |

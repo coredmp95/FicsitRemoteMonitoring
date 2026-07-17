@@ -51,8 +51,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| THRD-01 | Phase 1 | Complete |
-| THRD-02 | Phase 1 | Complete |
+| THRD-01 | Phase 2 | Complete |
+| THRD-02 | Phase 2 | Complete |
 | PLYR-01 | Phase 2 | Pending |
 | PLYR-02 | Phase 2 | Pending |
 | PLYR-03 | Phase 2 | Pending |
