@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03
-current_phase_name: player-endpoint-reliability
-status: ready
-stopped_at: Phase 4 context gathered
-last_updated: "2026-07-17T15:27:16.213Z"
+current_phase: 04
+current_phase_name: request-validation-hardening
+status: executing
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-07-17T19:08:40.244Z"
 last_activity: 2026-07-17
-last_activity_desc: Phase 03 complete after resolving the GetUserID crash + offline duplicate
+last_activity_desc: Phase 04 execution started
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 11
+  completed_plans: 9
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-15)
 
 **Core value:** The remote API must return accurate, real-time game state without crashing or corrupting the server — reliability of the monitoring channel matters more than feature breadth.
-**Current focus:** Phase 03 complete — Phase 04 (Request Validation Hardening, VALD-01) is next.
+**Current focus:** Phase 04 — request-validation-hardening
 
 ## Current Position
 
-Phase: 03 (player-endpoint-reliability) — COMPLETE (live-verified)
-Plan: 2 of 2 complete
-Status: Phase 3 done — awaiting go-ahead for Phase 04
-Last activity: 2026-07-17 — Phase 03 complete after resolving the GetUserID crash + offline duplicate
+Phase: 04 (request-validation-hardening) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
+Last activity: 2026-07-17 — Phase 04 execution started
 
-Progress: [█████████░] 88%
+Progress: [████████░░] 82%
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Progress: [█████████░] 88%
 | Phase 02 P02 | 15min | 3 tasks | 2 files |
 | Phase 02 P03 | 6min | 3 tasks | 1 files |
 | Phase 03 P01 | 7min | 2 tasks | 1 files |
+| Phase 04 P01 | 5min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,7 @@ Recent decisions affecting current work:
 - [Phase ?]: Every Loop::defer() callback captures TWeakObjectPtr<AFicsitRemoteMonitoring> instead of raw this, since WebServer.Reset() doesn't join the loop thread and a deferred callback can run after the subsystem is destroyed.
 - [Phase ?]: getPlayer null-safety uses IsValid()+safe-default idiom (not fgcheck) on Cast/GetInventory/GetHealthComponent/GetFGPlayerController per D-02
 - [Phase ?]: location.pitch injected getPlayer-locally into getActorJSON's returned object; shared helper untouched per D-03
+- [Phase ?]: Wave-0 WS validation probe (ws-validation-probe.mjs) mirrors ws-stress-harness.mjs conventions exactly (DEFAULTS/printUsage/parseArgs/Node built-in WebSocket) — each of the 8 VALD-01 cases opens a fresh connection to keep frame-collection windows isolated
 
 ### Pending Todos
 
@@ -122,6 +124,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T15:27:16.206Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-request-validation-hardening/04-CONTEXT.md
+Last session: 2026-07-17T19:08:40.233Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

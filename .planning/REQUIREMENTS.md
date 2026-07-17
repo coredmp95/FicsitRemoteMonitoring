@@ -20,7 +20,7 @@ Requirements for this milestone. Each maps to roadmap phases.
 
 ### Input Validation
 
-- [ ] **VALD-01**: `ProcessClientRequest` validates JSON payload structure (endpoint name exists in the registry, required fields present with correct types) before dispatching to endpoint handlers
+- [x] **VALD-01**: `ProcessClientRequest` validates JSON payload structure (endpoint name exists in the registry, required fields present with correct types) before dispatching to endpoint handlers
 
 ### Packaging
 
@@ -56,7 +56,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLYR-01 | Phase 3 | Complete |
 | PLYR-02 | Phase 3 | Complete |
 | PLYR-03 | Phase 3 | Complete |
-| VALD-01 | Phase 4 | Pending |
+| VALD-01 | Phase 4 | Complete |
 | PKG-01 | Phase 4 | Pending |
 | PKG-02 | Phase 4 | Pending |
 
