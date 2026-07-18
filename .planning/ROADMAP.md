@@ -128,7 +128,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Requirements**: PKG-01, PKG-02
 **Success Criteria** (what must be TRUE):
 
-  1. A packaged (not run-from-source) dedicated-server build includes the icon assets via `Config/FilterPlugin.ini`, and the web UI renders icons correctly instead of showing broken images.
+  1. A packaged (not run-from-source) dedicated-server build includes the icon assets via `Config/PluginSettings.ini` (`[StageSettings] +AdditionalNonUSFDirectories=Icons`), and the web UI renders icons correctly instead of showing broken images.
   2. When web UI files are missing or unreadable, requests to the web UI return a legible inline fallback error page (not a file read) instead of a blank or broken response.
 
 **Plans**: 2 plans

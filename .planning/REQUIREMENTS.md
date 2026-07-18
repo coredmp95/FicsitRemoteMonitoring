@@ -24,7 +24,7 @@ Requirements for this milestone. Each maps to roadmap phases.
 
 ### Packaging
 
-- [ ] **PKG-01**: Icon assets are bundled with the plugin (via `Config/FilterPlugin.ini`) so dedicated-server web UI icons render correctly instead of being silently excluded from packaged builds
+- [ ] **PKG-01**: Icon assets are bundled with the plugin (via `Config/PluginSettings.ini`'s `[StageSettings] +AdditionalNonUSFDirectories=Icons`) so dedicated-server web UI icons render correctly once generated on a client and copied into the source `Icons/` folder before packaging, instead of being silently excluded from packaged builds
 - [ ] **PKG-02**: A fallback error page (inline string, not a file read) is served when web UI files are missing or unreadable
 
 ## v2 Requirements
