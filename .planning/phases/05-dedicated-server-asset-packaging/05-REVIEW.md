@@ -10,14 +10,24 @@ files_reviewed_list:
   - Config/FilterPlugin.ini
   - build/RUNBOOK.md
 findings:
-  critical: 1
+  critical: 0
   warning: 3
   info: 2
-  total: 6
+  total: 5
 status: issues_found
+resolved:
+  - "CR-01 (critical) — fixed in b8cdfe8: registry check gates the catch-all page discriminator"
 ---
 
 # Phase 05: Code Review Report
+
+> **Resolution note (orchestrator):** CR-01 (critical) was fixed in commit `b8cdfe8`
+> during the phase 05 code-review gate — `AFicsitRemoteMonitoring::IsRegisteredEndpointName`
+> now gates the catch-all page discriminator, so bare-form API endpoints keep their JSON
+> contract and a regression-guard case was added to the RUNBOOK PKG-02 battery. The compile
+> passes. Remaining warnings/info (WR-01 partial-404 status semantics, WR-02 pre-existing
+> path traversal — accepted in the plan threat model as T-05B-01, WR-03 `res` null-check,
+> IN-01/IN-02) are unaddressed and carried forward as non-blocking.
 
 **Reviewed:** 2026-07-18T19:12:43Z
 **Depth:** standard
