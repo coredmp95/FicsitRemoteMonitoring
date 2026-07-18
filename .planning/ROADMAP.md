@@ -131,8 +131,16 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. A packaged (not run-from-source) dedicated-server build includes the icon assets via `Config/FilterPlugin.ini`, and the web UI renders icons correctly instead of showing broken images.
   2. When web UI files are missing or unreadable, requests to the web UI return a legible inline fallback error page (not a file read) instead of a blank or broken response.
 
-**Plans**: TBD
+**Plans**: 2 plans
 **UI hint**: yes
+
+**Wave 1**
+
+- [ ] 05-01-PLAN.md — PKG-01: correct the packaging record (PluginSettings.ini verify + FilterPlugin.ini inert comment + requirement/SC#1 wording) and document the icon release workflow + zip verification
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 05-02-PLAN.md — PKG-02: SendFallbackPage 503 inline page + two call-site wirings + RUNBOOK fallback smoke battery
 
 ## Progress
 
