@@ -131,7 +131,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. A packaged (not run-from-source) dedicated-server build includes the icon assets via `Config/PluginSettings.ini` (`[StageSettings] +AdditionalNonUSFDirectories=Icons`), and the web UI renders icons correctly instead of showing broken images.
   2. When web UI files are missing or unreadable, requests to the web UI return a legible inline fallback error page (not a file read) instead of a blank or broken response.
 
-**Plans**: 1/2 plans executed
+**Plans**: 2/2 plans executed
 **UI hint**: yes
 
 **Wave 1**
@@ -140,7 +140,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 05-02-PLAN.md — PKG-02: SendFallbackPage 503 inline page + two call-site wirings + RUNBOOK fallback smoke battery
+- [x] 05-02-PLAN.md — PKG-02: SendFallbackPage 503 inline page + two call-site wirings + RUNBOOK fallback smoke battery
 
 ## Progress
 
@@ -153,4 +153,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Thread-Safe WebSocket Request Handling | 3/3 | Complete    | 2026-07-17 |
 | 3. Player Endpoint Reliability | 2/2 | Complete |  |
 | 4. Request Validation Hardening | 3/3 | In Progress|  |
-| 5. Dedicated-Server Asset Packaging | 1/2 | In Progress|  |
+| 5. Dedicated-Server Asset Packaging | 2/2 | In Progress|  |

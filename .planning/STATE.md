@@ -4,16 +4,16 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 current_phase_name: dedicated-server-asset-packaging
-status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-07-18T16:56:17.380Z"
+status: verifying
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-07-18T17:03:29.020Z"
 last_activity: 2026-07-18
 last_activity_desc: Phase 05 execution started
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 13
-  completed_plans: 12
+  completed_plans: 13
 ---
 
 # Project State
@@ -29,10 +29,10 @@ See: .planning/PROJECT.md (updated 2026-07-15)
 
 Phase: 05 (dedicated-server-asset-packaging) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-07-18 — Phase 05 execution started
 
-Progress: [█████████░] 92%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -69,6 +69,7 @@ Progress: [█████████░] 92%
 | Phase 04 P01 | 5min | 1 tasks | 1 files |
 | Phase 04 P02 | 12min | 2 tasks | 2 files |
 | Phase 05 P01 | 1min | 3 tasks | 4 files |
+| Phase 05 P02 | 3min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -101,6 +102,9 @@ Recent decisions affecting current work:
 - [Phase ?]: Wave-0 WS validation probe (ws-validation-probe.mjs) mirrors ws-stress-harness.mjs conventions exactly (DEFAULTS/printUsage/parseArgs/Node built-in WebSocket) — each of the 8 VALD-01 cases opens a fresh connection to keep frame-collection windows isolated
 - [Phase ?]: VALD-01: WS envelope validation via ValidateWSSubscriptionEnvelope — strict TryGet*+EJson::String, GET-only registry match, D-03 partial-success batching capped at 20 problems
 - [Phase ?]: Did not edit Config/FilterPlugin.ini as a functional fix (per D-02) — it is a genuine no-op for build/package.sh's Alpakit PackagePlugin/BuildCookRun pipeline; marked it inert with a comment instead, and corrected PKG-01/SC#1 to name Config/PluginSettings.ini as the real bundling mechanism
+- [Phase ?]: DocsURL is a file-scope static const FString in FicsitRemoteMonitoring.cpp (matches FicsitRemoteMonitoring.uplugin) rather than a new IPluginManager lookup
+- [Phase ?]: Page-vs-sub-resource discriminator (FPaths::GetExtension == empty/html/htm) applied identically at both fallback call sites, reusing already-computed RelativePath/Extension variables
+- [Phase ?]: Did not add path-traversal sanitization or touch the /Icons/* handler — pre-existing gap accepted per threat register, out of scope for PKG-02
 
 ### Pending Todos
 
@@ -128,6 +132,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-18T16:56:17.370Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-07-18T17:03:29.014Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
