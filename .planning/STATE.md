@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 04
-current_phase_name: request-validation-hardening
-status: verifying
-stopped_at: Phase 5 context gathered
-last_updated: "2026-07-17T20:18:05.094Z"
-last_activity: 2026-07-17
-last_activity_desc: Phase 04 execution started
+current_phase: 05
+current_phase_name: dedicated-server-asset-packaging
+status: executing
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-07-18T16:56:17.380Z"
+last_activity: 2026-07-18
+last_activity_desc: Phase 05 execution started
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 11
-  completed_plans: 11
+  total_plans: 13
+  completed_plans: 12
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-15)
 
 **Core value:** The remote API must return accurate, real-time game state without crashing or corrupting the server — reliability of the monitoring channel matters more than feature breadth.
-**Current focus:** Phase 04 — request-validation-hardening
+**Current focus:** Phase 05 — dedicated-server-asset-packaging
 
 ## Current Position
 
-Phase: 04 (request-validation-hardening) — EXECUTING
-Plan: 3 of 3
-Status: Phase complete — ready for verification
-Last activity: 2026-07-17 — Phase 04 execution started
+Phase: 05 (dedicated-server-asset-packaging) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-07-18 — Phase 05 execution started
 
-Progress: [█████████░] 91%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
@@ -68,6 +68,7 @@ Progress: [█████████░] 91%
 | Phase 03 P01 | 7min | 2 tasks | 1 files |
 | Phase 04 P01 | 5min | 1 tasks | 1 files |
 | Phase 04 P02 | 12min | 2 tasks | 2 files |
+| Phase 05 P01 | 1min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,7 @@ Recent decisions affecting current work:
 - [Phase ?]: location.pitch injected getPlayer-locally into getActorJSON's returned object; shared helper untouched per D-03
 - [Phase ?]: Wave-0 WS validation probe (ws-validation-probe.mjs) mirrors ws-stress-harness.mjs conventions exactly (DEFAULTS/printUsage/parseArgs/Node built-in WebSocket) — each of the 8 VALD-01 cases opens a fresh connection to keep frame-collection windows isolated
 - [Phase ?]: VALD-01: WS envelope validation via ValidateWSSubscriptionEnvelope — strict TryGet*+EJson::String, GET-only registry match, D-03 partial-success batching capped at 20 problems
+- [Phase ?]: Did not edit Config/FilterPlugin.ini as a functional fix (per D-02) — it is a genuine no-op for build/package.sh's Alpakit PackagePlugin/BuildCookRun pipeline; marked it inert with a comment instead, and corrected PKG-01/SC#1 to name Config/PluginSettings.ini as the real bundling mechanism
 
 ### Pending Todos
 
@@ -126,6 +128,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-17T20:18:05.083Z
-Stopped at: Phase 5 context gathered
-Resume file: .planning/phases/05-dedicated-server-asset-packaging/05-CONTEXT.md
+Last session: 2026-07-18T16:56:17.370Z
+Stopped at: Completed 05-01-PLAN.md
+Resume file: None

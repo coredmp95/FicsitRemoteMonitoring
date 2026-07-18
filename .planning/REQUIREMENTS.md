@@ -24,7 +24,7 @@ Requirements for this milestone. Each maps to roadmap phases.
 
 ### Packaging
 
-- [ ] **PKG-01**: Icon assets are bundled with the plugin (via `Config/PluginSettings.ini`'s `[StageSettings] +AdditionalNonUSFDirectories=Icons`) so dedicated-server web UI icons render correctly once generated on a client and copied into the source `Icons/` folder before packaging, instead of being silently excluded from packaged builds
+- [x] **PKG-01**: Icon assets are bundled with the plugin (via `Config/PluginSettings.ini`'s `[StageSettings] +AdditionalNonUSFDirectories=Icons`) so dedicated-server web UI icons render correctly once generated on a client and copied into the source `Icons/` folder before packaging, instead of being silently excluded from packaged builds
 - [ ] **PKG-02**: A fallback error page (inline string, not a file read) is served when web UI files are missing or unreadable
 
 ## v2 Requirements
@@ -57,7 +57,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLYR-02 | Phase 3 | Complete |
 | PLYR-03 | Phase 3 | Complete |
 | VALD-01 | Phase 4 | Complete |
-| PKG-01 | Phase 4 | Pending |
+| PKG-01 | Phase 4 | Complete |
 | PKG-02 | Phase 4 | Pending |
 
 **Coverage:**
