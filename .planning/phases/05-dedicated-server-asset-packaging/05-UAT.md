@@ -3,7 +3,7 @@ status: testing
 phase: 05-dedicated-server-asset-packaging
 source: [05-VERIFICATION.md]
 started: 2026-07-18T19:30:53Z
-updated: 2026-07-18T19:30:53Z
+updated: 2026-07-19T00:00:00Z
 ---
 
 ## Current Test
@@ -30,6 +30,13 @@ expected: |
   lists the Icons/ directory. (PKG-01 — Truth 2.) Optionally deploy the zip
   and curl `/Icons/<Class>_C.png` expecting HTTP 200 with an image body.
 result: [pending]
+note: |
+  2026-07-19: first `package` run failed BEFORE staging on the Windows client
+  target (FactoryGameEGS/Steam-Win64-Shipping) with MSVC C4459 — the
+  SendFallbackPage `DocsURL` parameter shadowed the file-scope global in the
+  unity build. Linux server compile passed, so `package.sh compile` never
+  caught it. Fixed in commit 1dc89b8 (param renamed InDocsURL). Test still
+  pending: re-run `bash build/package.sh package` to verify Icons/ staging.
 
 ### 2. Missing web UI serves the branded 503 fallback page
 expected: |
