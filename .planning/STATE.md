@@ -1,38 +1,36 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: milestone
-current_phase: 05
-current_phase_name: Dedicated-Server Asset Packaging
-status: planning
+milestone_name: Reliability Retrofit
+status: Awaiting next milestone
 stopped_at: Completed 05-02-PLAN.md
-last_updated: "2026-07-19T06:32:08.060Z"
+last_updated: "2026-07-19T09:18:54.590Z"
 last_activity: 2026-07-19
-last_activity_desc: Phase 04 complete, transitioned to Phase 05
+last_activity_desc: Milestone v1.0 completed and archived
 progress:
   total_phases: 5
   completed_phases: 5
   total_plans: 13
   completed_plans: 13
+current_phase: 05
+current_phase_name: Dedicated-Server Asset Packaging
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-07-15)
+See: .planning/PROJECT.md (updated 2026-07-19)
 
 **Core value:** The remote API must return accurate, real-time game state without crashing or corrupting the server — reliability of the monitoring channel matters more than feature breadth.
-**Current focus:** Phase 05 — dedicated-server-asset-packaging
+**Current focus:** v1.0 shipped (PR porisius#298 open) — planning next milestone
 
 ## Current Position
 
-Phase: 05 — Dedicated-Server Asset Packaging
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-07-19 — Phase 04 complete, transitioned to Phase 05
-
-Progress: [██████████] 100%
+Phase: Milestone v1.0 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-07-19 — Milestone v1.0 completed and archived
 
 ## Performance Metrics
 
@@ -130,10 +128,14 @@ Items acknowledged and carried forward from previous milestone close:
 
 | Category | Item | Status | Deferred At |
 |----------|------|--------|-------------|
-| *(none)* | | | |
+| debug | `:7777` game Server-API `Frm` `bad_function` route (uWS `:8091` is the primary, working interface) — see `debug/knowledge-base.md` | non-blocking | 2026-07-19 (v1.0 close) |
 
 ## Session Continuity
 
 Last session: 2026-07-18T17:03:29.014Z
 Stopped at: Completed 05-02-PLAN.md
 Resume file: None
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
